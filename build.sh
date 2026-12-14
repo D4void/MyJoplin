@@ -2,6 +2,7 @@
 # Script to download Joplin source and build the joplin docker image
 
 source .env
+BUILD_DIR="$(pwd)"
 
 # Check JOPLIN_TAG is defined
 if [ -z "${JOPLIN_TAG}" ]; then
@@ -35,5 +36,5 @@ docker build -t "d4void/joplin:${JOPLIN_TAG}" -f Dockerfile.server .
 docker push "d4void/joplin:${JOPLIN_TAG}"
 
 # Cleaning
-rm -f "$ARCHIVE"
-rm -rf "joplin-${JOPLIN_TAG}"
+rm -f "$BUILD_DIR/$ARCHIVE"
+rm -rf "$BUILD_DIR/joplin-${JOPLIN_TAG}"
